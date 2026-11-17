@@ -1,4 +1,4 @@
 interface:
   display_name: "Custom Coloring Pages"
-  short_description: "Create themed printable coloring pages"
-  default_prompt: "Use this skill to plan and create custom themed coloring pages."
+  short_description: "Guide coloring page creation"
+  default_prompt: "Guide me step by step through creating a custom coloring page."
