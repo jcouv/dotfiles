@@ -29,7 +29,9 @@ Use the selected style and the built-in image generation tool to create coloring
 
 For standalone components, keep only the requested characters. Remove the photo background and do not add scenery or decorative elements unless the user requests them. Use genuine transparent alpha outside the figures rather than a white rectangle. Keep outlines clean and bold, with open white areas that are easy to color; avoid grayscale shading unless requested.
 
-Frame the full intended silhouettes. Do not crop shoulders at the left or right edges; widen or outpaint the composition when needed. Extend figures slightly below a natural stopping point when useful, then use a soft fade to transparency or a clean intentional finish at the bottom. Avoid abrupt cutoffs. Do not add captions or lettering unless requested, and retain meaningful text or accessories visible in the reference unless the user asks to remove them.
+Frame the full intended silhouettes. Do not crop shoulders at the left or right edges; widen or outpaint the composition when needed. Extend figures slightly below a natural stopping point when useful, then use a soft fade to transparency or a clean intentional finish at the bottom. Avoid abrupt cutoffs.
+
+When a source photo truncates a figure or subject, apply a gradual fade to transparency at the cropped edge in the first generated cutout. Keep the line art crisp above the fade and preserve the rest of the pose and silhouette. Do not wait for the user to request the fade. Do not add captions or lettering unless requested, and retain meaningful text or accessories visible in the reference unless the user asks to remove them.
 
 Keep the transparent canvas and visible artwork bounds close together, with only a small clear margin around the ink. Remove oversized invisible padding, background halos, and glow so the component is easy to select and place in a layout. Preserve antialiased line edges and the requested bottom fade.
 
