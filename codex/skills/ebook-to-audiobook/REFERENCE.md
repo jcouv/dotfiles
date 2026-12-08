@@ -67,12 +67,19 @@ Loudspeaker/announcer (example starting point; compare dry and processed samples
   text/                    chNNN.txt + chapters.json
   script/                  chNNN.jsonl, overrides.json, review_queue.tsv
   cast/                    characters.json, pronunciation.json, respell.json, voices/ (+ provisional/), _history/
-  production/              preflight/stale audit, batch launcher, build, design, gen, check, assemble, qa, reset, run, status, launch, listening-copy transfer, notify; voices.json, speakers.json, settings.json, moods/chNNN.json, jobs/<job>/
-  output/<job>/            published masters + metrics.json + qa.md + job_cfg.json (immutable copy) + DONE
-  dashboard_notes.json     listener's rework tags/notes from the local dashboard (read before starting)
-  samples/                 auditions, roll calls, effect tests (each with a README)
-<working-root>/<job>/      takes/, takes_old/, state.json, logs (never in the shared folder)
+  samples/                 auditions, roll calls, effect tests, each with context and choice notes
+  production/              preflight/stale-audit and render tools; voices.json, speakers.json, settings.json
+    moods/                 per-chapter mood maps
+    jobs/<job>/            immutable config, logs, status, metrics, and QA
+      chapters/chNNN/      retained segments and assembled chapter master together
+        segments/          accepted processed audio, keyed by stable segment ID
+        candidates/        optional short-retention alternatives
+        chapter.mp3        or the listener-approved chapter format/title
+      book.m4b             optional packaged audiobook with chapter markers and metadata
+  dashboard_notes.json     listener's rework tags/notes (read before starting)
 ```
+
+Keep this as one canonical project tree. The chapter master and accepted segments needed to patch it belong in the same `production/jobs/<job>/chapters/chNNN/` folder; do not publish chapter masters to a separate output tree while leaving their retained segments in a separate working root. Temporary candidates can stay on scratch storage while rendering, but copy retained project assets together before closing the job. A listening-copy sync is a delivery mirror only.
 
 ## Script segment record (chNNN.jsonl)
 `seg, type (title|narration|dialogue|telepathy|effect|scene_break), speaker, text, delivery?, confidence, key (p<para>.<piece>), tts? (text to synthesize when different), fx?, variant?, method, candidates? (if low confidence)`
